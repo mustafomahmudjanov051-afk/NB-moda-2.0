@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160b05">
+  <title>NB — Fashion Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { nb: { orange: '#ff7900', dark: '#160b05', panel: '#2b190f' } },
+      fontFamily: { sans: ['DM Sans', 'Arial', 'sans-serif'] }
+    }}};
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-white">
+  <header class="site-header sticky top-0 z-50">
+    <div class="mx-auto flex max-w-[1500px] items-center gap-4 px-4 py-4 sm:px-7">
+      <a href="#home" class="brand shrink-0" aria-label="NB bosh sahifa">NB<span>●</span></a>
+      <button id="menuToggle" class="menu-toggle md:hidden" aria-label="Menyuni ochish">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="mainNav" class="main-nav">
+        <a class="nav-link active" href="#home">Bosh sahifa</a>
+        <a class="nav-link" href="#shop">Do‘kon</a>
+        <a class="nav-link" href="#categories">Kategoriyalar</a>
+        <a class="nav-link" href="#about">Biz haqimizda</a>
+        <a class="nav-link" href="#contact">Aloqa</a>
+      </nav>
+      <label class="search-box ml-auto hidden sm:flex">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" type="search" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish">
+      </label>
+      <button id="favoritesTop" class="header-icon" aria-label="Sevimlilar">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.2Z"/></svg><span id="favoriteCount">0</span>
+      </button>
+      <button id="cartTop" class="header-icon" aria-label="Savat">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2h11.5L21 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="18" cy="19" r="1.3"/></svg><span id="cartCount">0</span>
+      </button>
+    </div>
+    <label class="search-box mobile-search sm:hidden">
+      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="mobileSearchInput" type="search" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish">
+    </label>
+  </header>
+
+  <main id="home" class="mx-auto max-w-[1500px] px-4 pb-16 sm:px-7">
+    <section class="hero-panel relative mt-5 grid items-center gap-6 overflow-hidden rounded-[28px] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr_.55fr] lg:min-h-[390px]">
+      <div class="hero-orbit"></div>
+      <div class="relative z-10">
+        <p class="mb-4 text-xs font-bold tracking-[.2em] text-orange-400">NB FASHION STORE</p>
+        <h1 class="max-w-xl text-5xl font-extrabold leading-[.95] tracking-tight sm:text-6xl xl:text-7xl">Stand out<br><span class="text-orange-500">Without trying</span></h1>
+        <p class="mt-5 max-w-md text-sm leading-6 text-white/65">Premium style. Zamonaviy ko‘rinish. O‘zingiz bo‘ling. NB bilan sifatli kiyimlarni kashf eting.</p>
+        <a href="#shop" class="primary-button mt-6 inline-flex items-center gap-3">Xarid qilish <span>→</span></a>
+      </div>
+      <div class="hero-product relative z-10 hidden lg:flex">
+        <img src="assets/jacket.png" alt="NB qora puffer kurtka">
+      </div>
+      <div class="relative z-10 flex items-center gap-4 lg:block">
+        <div><p class="text-4xl font-semibold">$149</p><p class="mt-1 text-lg text-white/40 line-through">$199</p></div>
+        <div class="lg:mt-7"><p class="mb-3 text-sm text-white/65">O‘lchamni tanlang</p><div id="heroSizes" class="flex gap-2">
+          <button class="size-chip selected" data-size="36">36</button><button class="size-chip" data-size="38">38</button><button class="size-chip" data-size="40">40</button>
+        </div></div>
+        <button id="heroAdd" class="outline-button mt-0 lg:mt-6">Savatga qo‘shish +</button>
+      </div>
+    </section>
+
+    <section id="categories" class="mt-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button class="category-chip active" data-category="all">Barchasi</button>
+          <button class="category-chip" data-category="Jackets">Kurtkalar</button>
+          <button class="category-chip" data-category="Hoodies">Hudi</button>
+          <button class="category-chip" data-category="T-Shirts">Futbolkalar</button>
+          <button class="category-chip" data-category="Pants">Shimlar</button>
+          <button class="category-chip" data-category="Shoes">Oyoq kiyim</button>
+        </div>
+        <a href="#shop" class="view-all">Barchasini ko‘rish ↗</a>
+      </div>
+    </section>
+
+    <section id="shop" class="mt-6 scroll-mt-28">
+      <div class="mb-5 flex items-end justify-between gap-3">
+        <div><p class="text-xs font-bold tracking-[.2em] text-orange-400">NB COLLECTION</p><h2 class="mt-1 text-3xl font-bold">Yangi kolleksiya</h2></div>
+        <p id="resultCount" class="text-xs text-white/45">5 ta mahsulot</p>
+      </div>
+      <div id="productGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+        <article class="product-card" data-name="NB Puffer Jacket" data-category="Jackets" data-price="149" data-image="assets/jacket.png">
+          <div class="product-image"><img src="assets/jacket.png" alt="NB Puffer Jacket"><span class="sale-tag">-25%</span><button class="heart-button" aria-label="Sevimlilarga qo‘shish">♡</button></div>
+          <div class="p-3 sm:p-4"><p class="font-semibold">NB Puffer Jacket</p><p class="mt-1"><b>$149</b> <del>$199</del></p><button class="add-product">Savatga qo‘shish <span>＋</span></button></div>
+        </article>
+        <article class="product-card" data-name="NB Hoodie" data-category="Hoodies" data-price="89" data-image="assets/hoodie.jpg">
+          <div class="product-image"><img src="assets/hoodie.jpg" alt="NB Hoodie"><span class="sale-tag">-25%</span><button class="heart-button" aria-label="Sevimlilarga qo‘shish">♡</button></div>
+          <div class="p-3 sm:p-4"><p class="font-semibold">NB Hoodie</p><p class="mt-1"><b>$89</b> <del>$119</del></p><button class="add-product">Savatga qo‘shish <span>＋</span></button></div>
+        </article>
+        <article class="product-card" data-name="NB T-Shirt" data-category="T-Shirts" data-price="49" data-image="assets/tshirt.jpg">
+          <div class="product-image"><img src="assets/tshirt.jpg" alt="NB T-Shirt"><button class="heart-button" aria-label="Sevimlilarga qo‘shish">♡</button></div>
+          <div class="p-3 sm:p-4"><p class="font-semibold">NB T-Shirt</p><p class="mt-1"><b>$49</b></p><button class="add-product">Savatga qo‘shish <span>＋</span></button></div>
+        </article>
+        <article class="product-card" data-name="NB Cargo Pants" data-category="Pants" data-price="69" data-image="assets/pants.jpg">
+          <div class="product-image"><img src="assets/pants.jpg" alt="NB Cargo Pants"><span class="sale-tag">-22%</span><button class="heart-button" aria-label="Sevimlilarga qo‘shish">♡</button></div>
+          <div class="p-3 sm:p-4"><p class="font-semibold">NB Cargo Pants</p><p class="mt-1"><b>$69</b> <del>$89</del></p><button class="add-product">Savatga qo‘shish <span>＋</span></button></div>
+        </article>
+        <article class="product-card" data-name="NB Sneakers" data-category="Shoes" data-price="119" data-image="assets/sneakers.jpg">
+          <div class="product-image"><img src="assets/sneakers.jpg" alt="NB Sneakers"><span class="sale-tag">-20%</span><button class="heart-button" aria-label="Sevimlilarga qo‘shish">♡</button></div>
+          <div class="p-3 sm:p-4"><p class="font-semibold">NB Sneakers</p><p class="mt-1"><b>$119</b> <del>$149</del></p><button class="add-product">Savatga qo‘shish <span>＋</span></button></div>
+        </article>
+      </div>
+      <p id="emptyState" class="hidden py-12 text-center text-white/50">Mahsulot topilmadi.</p>
+    </section>
+
+    <section id="about" class="info-panel mt-14 scroll-mt-28 rounded-3xl p-7 sm:p-10">
+      <p class="text-xs font-bold tracking-[.2em] text-orange-400">BIZ HAQIMIZDA</p>
+      <h2 class="mt-2 text-3xl font-bold">Style is a way to say who you are.</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-white/60">NB — kundalik uslub, qulaylik va zamonaviy dizayn birlashgan fashion do‘koni. O‘zingizga mos kiyimni tanlang va o‘z uslubingizni yarating.</p>
+    </section>
+    <footer id="contact" class="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 py-7 text-sm text-white/55 sm:flex-row sm:items-center">
+      <p class="brand text-white">NB<span>●</span></p><p>© 2026 NB Fashion Store</p><a class="hover:text-orange-400" href="mailto:hello@nb-fashion.example">hello@nb-fashion.example</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
